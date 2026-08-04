@@ -51,6 +51,28 @@ export async function POST(req: NextRequest) {
 
     // Prefer data URLs for vision APIs (works without public URL)
     const vision = await analyzeRoofPhotos(dataUrls);
+    if (!vision.is_roof_photo) {
+      // Clean rejected uploads so we don't keep face photos
+      for (const rel of photo_urls) {
+        const fp = path.join(process.cwd(), "public", rel.replace(/^\//, ""));
+        try {
+          fs.unlinkSync(fp);
+        } catch {
+          /* ignore */
+        }
+      }
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            vision.rejection_reason ||
+            "Photos must show a commercial roof — faces and unrelated images are rejected.",
+          code: "NOT_ROOF_PHOTO",
+        },
+        { status: 400 },
+      );
+    }
+
     const settings = getSettings();
     const band = calcPriceBand(vision.recommended_action, parsed.data.square_footage, settings);
 

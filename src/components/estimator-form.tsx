@@ -96,7 +96,10 @@ export function EstimatorForm({ bookingUrl }: Props) {
           </div>
           <p className="text-lg font-semibold text-[var(--blue-deep)]">Drop roof photos here</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            1–3 photos · wide field · seams/edges · damage close-up
+            1–3 photos of the <strong>roof</strong> · wide field · seams/edges · damage close-up
+          </p>
+          <p className="mt-2 text-xs font-medium text-[var(--danger)]">
+            Faces / selfies / unrelated photos are rejected — roof surface only.
           </p>
           <span className="mt-4 inline-flex rounded-md bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white">
             Choose photos

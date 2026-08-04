@@ -53,12 +53,30 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
 };
 
-export const VISION_PROMPT = `You're a commercial roofing estimator. Analyze the roof photo(s).
-Return ONLY valid JSON with these keys:
+export const VISION_PROMPT = `You are a commercial roofing photo gate + estimator.
+
+STEP 1 — GATE (mandatory):
+Decide if the image(s) clearly show a commercial / flat / low-slope building ROOF (membrane, metal panels, built-up, rooftop equipment, seams, drains, parapets).
+
+Set is_roof_photo=false if ANY of these dominate the photos:
+- human face, selfie, portrait, person as main subject
+- indoor room, office, warehouse floor (not looking at roof)
+- car, food, screenshot, meme, document, random object
+- ground-level wall/siding only with no roof surface visible
+- too blurry / dark / tiny to identify a roof surface
+
+If is_roof_photo=false, still return JSON but leave roof estimate fields empty/null and explain in rejection_reason.
+
+STEP 2 — only if is_roof_photo=true:
+Identify roof type, visible damage, remaining life, recommended action.
+
+Return ONLY valid JSON:
 {
-  "roof_type": "TPO|EPDM|metal|modified bitumen|built-up|other",
-  "visible_damage": "ponding|blisters|seam separation|punctures|none|mixed — brief detail",
-  "estimated_life_years": number,
-  "recommended_action": "repair|recoat|replace",
-  "summary": "2-3 sentences of what you see for the building owner"
+  "is_roof_photo": true|false,
+  "rejection_reason": "short reason if false, else empty string",
+  "roof_type": "TPO|EPDM|metal|modified bitumen|built-up|other|",
+  "visible_damage": "ponding|blisters|seam separation|punctures|none|mixed — brief detail, or empty",
+  "estimated_life_years": number_or_0,
+  "recommended_action": "repair|recoat|replace|",
+  "summary": "2-3 sentences for the building owner if roof photo, else empty"
 }`;
