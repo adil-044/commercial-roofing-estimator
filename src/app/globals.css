@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #0b1f33;
+  --muted: #5a6b7d;
+  --line: #d5e0ec;
+  --blue: #1d4f91;
+  --blue-deep: #123661;
+  --blue-soft: #e8f0fa;
+  --ok: #1f7a4d;
+  --danger: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  background: var(--blue);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--blue-deep); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-ghost {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--line);
+}
+
+.input, .label {
+  display: block;
+  width: 100%;
+}
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  background: white;
+  color: var(--ink);
+}
+.input:focus {
+  outline: 2px solid color-mix(in oklab, var(--blue) 35%, white);
+  border-color: var(--blue);
+}
+
+.dropzone {
+  border: 2px dashed var(--blue);
+  background: var(--blue-soft);
+  border-radius: 14px;
+  min-height: 220px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.dropzone.active {
+  background: #d9e8fb;
+  border-color: var(--blue-deep);
+}
+@media (max-width: 640px) {
+  .dropzone { min-height: 280px; padding: 2rem 1rem; }
+}
